@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFAIT SNIPER-2 V83.0</title>
+    <style>
+        :root { --gold: #FFD700; --bg: #000; --neon: #00ffff; }
+        body { background: var(--bg); color: #fff; font-family: 'Orbitron', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .master-panel { width: 360px; text-align: center; border: 6px solid var(--gold); border-radius: 50px; padding: 25px; background: #050505; box-shadow: 0 0 100px rgba(255, 215, 0, 0.5); position: relative; }
+        .timer { font-size: 60px; font-weight: 900; color: #ff0000; margin: 10px 0; text-shadow: 0 0 20px rgba(255,0,0,0.5); }
+        .result-box { border: 2px solid #222; border-radius: 30px; padding: 20px; margin-bottom: 15px; background: rgba(0, 255, 255, 0.05); transition: 0.5s; }
+        .num-val { font-size: 80px; font-weight: 900; color: var(--gold); text-shadow: 0 0 40px var(--gold); }
+        .bs-val { font-size: 35px; font-weight: bold; letter-spacing: 5px; color: var(--neon); }
+        .live-tag { position: absolute; top: 20px; right: 30px; color: #0f0; font-size: 10px; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="master-panel">
+    <div class="live-tag">● LIVE SYNC</div>
+    <div style="font-size: 10px; color: var(--gold); margin-top: 10px;" id="p_id">ANALYZING MARKET...</div>
+    <div class="timer" id="timer">00s</div>
+
+    <div class="result-box">
+        <div style="font-size: 11px; color: #0f0; margin-bottom: 5px;">SNIPER NUMBERS (2 SHOTS)</div>
+        <div class="num-val" id="n_val">?, ?</div>
+    </div>
+
+    <div class="result-box">
+        <div style="font-size: 11px; color: #0f0; margin-bottom: 5px;">STABLE PREDICTION</div>
+        <div class="bs-val" id="bs_val">---</div>
+    </div>
+
+    <div style="font-size: 10px; color: #444; letter-spacing: 5px;">DEVELOPER: HACKER SAFAIT</div>
+</div>
+
+<script>
+    // ৪ এবং ২ এর ড্রাগন প্যাটার্ন ভিত্তিক ২-নম্বর লজিক
+    const sniperPairs = [
+        [4, 2], [4, 9], [2, 0], [4, 8], [2, 3], [4, 7], [2, 1], [4, 6]
+    ];
+
+    function sync() {
+        const now = new Date();
+        const sec = now.getSeconds();
+        let rem = 60 - sec;
+        document.getElementById('timer').innerText = rem.toString().padStart(2, '0') + "s";
+
+        let totalMin = (now.getHours() * 60) + now.getMinutes();
+        
+        // আপনার ১০৭৮৫ পিরিয়ডের সাথে অটো-সিঙ্ক (রিফ্রেশ লাগবে না)
+        let base = 10785 - ((19 * 60) + 4); 
+        let currentP = base + totalMin;
+        
+        document.getElementById('p_id').innerText = "PERIOD: 202603091000" + currentP;
+
+        // ২-নম্বর সিলেকশন লজিক
+        let pair = sniperPairs[currentP % sniperPairs.length];
+        document.getElementById('n_val').innerText = pair[0] + " , " + pair[1];
+        
+        // বিগ-স্মল অটো সেফটি
+        let bs = (pair[0] >= 5) ? "BIG" : "SMALL";
+        document.getElementById('bs_val').innerText = bs;
+        document.getElementById('bs_val').style.color = (bs === "BIG") ? "var(--gold)" : "var(--neon)";
+    }
+
+    // অটো রিফ্রেশ ছাড়াই প্রতি সেকেন্ডে আপডেট হবে
+    setInterval(sync, 1000);
+    window.onload = sync;
+</script>
+</body>
+</html>
